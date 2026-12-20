@@ -95,7 +95,7 @@ nav a:hover{color:var(--gold2)}
         <a class="btn main" href="#topics"><span class="en">See the topics</span><span class="ur">موضوعات دیکھیں</span></a>
         <a class="btn ghost" href="#enter"><span class="en">How to enter</span><span class="ur">کیسے حصہ لیں</span></a>
       </div>
-      <div class="dates"><span class="en">Entries open Monday 6 September and close Friday 15 October 2027. Entry is free.</span><span class="ur">مضامین ۶ ستمبر سے ۱۵ اکتوبر ۲۰۲۷ تک جمع کرائے جا سکتے ہیں۔ شرکت مفت ہے۔</span></div>
+      <div class="dates"><span class="en">Entries open Monday 25 January and close Sunday 21 February 2027. Entry is free.</span><span class="ur">مضامین ۲۵ جنوری سے ۲۱ فروری ۲۰۲۷ تک جمع کرائے جا سکتے ہیں۔ شرکت مفت ہے۔</span></div>
     </div>
     <div class="art">
       <svg viewBox="0 0 400 400" role="img" aria-label="A drop of water above a young sprout that grows into a flower drawn in stars at dawn">
@@ -194,7 +194,7 @@ nav a:hover{color:var(--gold2)}
     <span class="orn"></span>
     <h2><span class="en">How to enter</span><span class="ur">کیسے حصہ لیں</span></h2>
     <div class="steps" id="steps"></div>
-    <div class="closed"><span class="en">The entry form opens here on Monday 6 September 2027.</span><span class="ur">مضمون جمع کرانے کا فارم پیر ۶ ستمبر ۲۰۲۷ کو یہاں کھلے گا۔</span></div>
+    <div class="closed"><span class="en">The entry form opens here on Monday 25 January 2027.</span><span class="ur">مضمون جمع کرانے کا فارم پیر ۲۵ جنوری ۲۰۲۷ کو یہاں کھلے گا۔</span></div>
   </div>
 </section>
 
@@ -367,8 +367,8 @@ document.getElementById('pgrid').innerHTML=prizes.map(p=>`<div class="pcard"><h3
 const steps=[
  [T('Pick a topic','موضوع چنیں'),T('Choose one topic for your class from the list below.','نیچے دی گئی فہرست سے اپنی جماعت کا ایک موضوع چنیں۔')],
  [T('Write it','لکھیں'),T('In Urdu or English, in your own words. Type it or write by hand.','اردو یا انگریزی میں، اپنے الفاظ میں۔ ٹائپ کریں یا ہاتھ سے لکھیں۔')],
- [T('Send it','جمع کرائیں'),T('Use the form on this website from any phone, by 15 October 2027.','۱۵ اکتوبر ۲۰۲۷ تک کسی بھی فون سے اس ویب سائٹ کے فارم کے ذریعے۔')],
- [T('Final round','آخری مرحلہ'),T('In November, finalists answer one question in a short video, on the spot.','نومبر میں منتخب طلبہ ایک سوال کا جواب اسی وقت ایک مختصر ویڈیو میں دیں گے۔')],
+ [T('Send it','جمع کرائیں'),T('Use the form on this website from any phone, by 21 February 2027.','۲۱ فروری ۲۰۲۷ تک کسی بھی فون سے اس ویب سائٹ کے فارم کے ذریعے۔')],
+ [T('Final round','آخری مرحلہ'),T('In March, finalists answer one question in a short video, on the spot.','مارچ میں منتخب طلبہ ایک سوال کا جواب اسی وقت ایک مختصر ویڈیو میں دیں گے۔')],
  [T('Prizes','انعامات'),T('Money goes straight to the winner\'s family through the school. Certificates are presented at assembly.','رقم اسکول کے ذریعے براہِ راست جیتنے والے کے گھر والوں کو پہنچے گی، اور سرٹیفکیٹ اسمبلی میں دیا جائے گا۔')]];
 document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('');
 
@@ -402,7 +402,7 @@ const rules=[
  T('Length: Classes 11–12, 600 to 1,000 words. Classes 9–10, 400 to 700 words.','لمبائی: جماعت گیارہویں اور بارہویں کے لیے ۶۰۰ سے ۱۰۰۰ الفاظ، جماعت نہم اور دہم کے لیے ۴۰۰ سے ۷۰۰ الفاظ۔'),
  T('Type your essay into the form, or write it by hand and upload clear photos (up to 5 pages).','مضمون فارم میں ٹائپ کریں، یا ہاتھ سے لکھ کر صاف تصویریں اپ لوڈ کریں (زیادہ سے زیادہ ۵ صفحات)۔'),
  T('A parent or guardian must agree to you entering.','شرکت کے لیے والدین یا سرپرست کی اجازت ضروری ہے۔'),
- T('Entries close Friday 15 October 2027 at 11:59 pm Pakistan time.','آخری تاریخ: جمعہ ۱۵ اکتوبر ۲۰۲۷، رات ۱۱:۵۹ بجے (پاکستانی وقت)۔')];
+ T('Entries close Sunday 21 February 2027 at 11:59 pm Pakistan time.','آخری تاریخ: اتوار ۲۱ فروری ۲۰۲۷، رات ۱۱:۵۹ بجے (پاکستانی وقت)۔')];
 document.getElementById('rlist').innerHTML=rules.map(r=>`<li>${r}</li>`).join('');
 
 const marks=[
