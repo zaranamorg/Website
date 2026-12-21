@@ -45,7 +45,13 @@ nav a{text-decoration:none;font-size:15px;opacity:.9}
 nav a:hover{color:var(--gold2)}
 #lang{background:var(--gold);color:var(--night);border:0;border-radius:22px;padding:0 18px;min-height:44px;font:600 15px Inter,sans-serif;cursor:pointer}
 #lang:focus-visible,a:focus-visible,summary:focus-visible,.tab:focus-visible{outline:3px solid var(--tile);outline-offset:2px}
-@media(max-width:820px){nav{display:none}#lang{margin-inline-start:auto}}
+header .wrap{position:relative}
+#menu{display:none;background:none;border:2px solid var(--gold);color:var(--gold2);border-radius:10px;min-width:44px;min-height:44px;font-size:22px;cursor:pointer;align-items:center;justify-content:center}
+#menu:focus-visible{outline:3px solid var(--tile);outline-offset:2px}
+@media(max-width:820px){nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--night);flex-direction:column;gap:0;padding:6px 20px 14px;border-bottom:2px solid var(--gold);margin:0}nav.open{display:flex}nav a{padding:12px 0;font-size:18px;border-bottom:1px solid #26305e}nav a:last-child{border:0}#lang{margin-inline-start:auto}#menu{display:inline-flex}}
+#up{position:fixed;bottom:18px;inset-inline-end:18px;z-index:6;width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;text-decoration:none;font-size:22px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+#up.show{opacity:1;pointer-events:auto}
+#up:focus-visible{outline:3px solid var(--tile);outline-offset:2px}
 </style>
 <header>
   <div class="wrap">
@@ -53,7 +59,7 @@ nav a:hover{color:var(--gold2)}
       <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2a3d7a"/><path d="M50 14c-7 13-11 19-11 25a11 11 0 0 0 22 0c0-6-4-12-11-25z" fill="#8fe0da"/><path d="M50 78c0-9 0-14 0-21" stroke="#ecd394" stroke-width="3.5" stroke-linecap="round"/><path d="M49 69c-7 1-13-2-15-9 7-1 13 3 15 9zM51 64c6 0 12-3 14-10-7-1-13 3-14 10z" fill="#ecd394"/><path d="M28 82q22-10 44 0z" fill="#c39a45"/></svg>
       <span><span class="en">Zara Nam</span><span class="ur">ذرا نم</span></span>
     </a>
-    <nav aria-label="Sections">
+    <nav id="nav" aria-label="Sections">
       <a href="#topics"><span class="en">Topics</span><span class="ur">موضوعات</span></a>
       <a href="#prizes"><span class="en">Prizes</span><span class="ur">انعامات</span></a>
       <a href="#rules"><span class="en">Rules</span><span class="ur">قواعد</span></a>
@@ -62,6 +68,7 @@ nav a:hover{color:var(--gold2)}
       <a href="#contact"><span class="en">Contact</span><span class="ur">رابطہ</span></a>
     </nav>
     <button id="lang" type="button" aria-label="Switch language">اردو</button>
+    <button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
   </div>
 </header>
 
@@ -130,13 +137,15 @@ nav a:hover{color:var(--gold2)}
 .safebox h2{font-size:clamp(26px,3.4vw,34px);color:var(--tile)}
 .safebox ul{margin:0;padding-inline-start:22px;display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));column-gap:28px}
 .safebox p{margin:14px 0 0;font-weight:600}
+.safebox .lead{margin:0 0 10px}
 </style>
 <section class="safe" id="safe">
   <div class="wrap">
     <div class="safebox">
-      <h2><span class="en">Stay safe. Zara Nam will never:</span><span class="ur">محفوظ رہیں۔ ذرا نم کبھی بھی:</span></h2>
+      <h2><span class="en">Stay safe</span><span class="ur">محفوظ رہیں</span></h2>
+      <p class="lead"><span class="en">The Zara Nam Essay Prize will never:</span><span class="ur">ذرا نم انعامی مقابلہ کبھی بھی:</span></p>
       <ul id="never"></ul>
-      <p><span class="en">If anyone contacts you claiming to be from Zara Nam, don't give them any details. Tell your principal straight away. The only genuine contact is through this website and your school.</span><span class="ur">اگر کوئی خود کو ذرا نم کی طرف سے بتا کر آپ سے رابطہ کرے تو اسے کوئی تفصیل نہ دیں اور فوراً اپنے پرنسپل کو بتائیں۔ اصل رابطہ صرف اس ویب سائٹ اور آپ کے اسکول کے ذریعے ہوتا ہے۔</span></p>
+      <p><span class="en">If anyone contacts you claiming to be from the Zara Nam Essay Prize, don't give them any details. Tell your principal straight away. The only genuine contact is through this website and your school.</span><span class="ur">اگر کوئی خود کو ذرا نم انعامی مقابلے کی طرف سے بتا کر آپ سے رابطہ کرے تو اسے کوئی تفصیل نہ دیں اور فوراً اپنے پرنسپل کو بتائیں۔ اصل رابطہ صرف اس ویب سائٹ اور آپ کے اسکول کے ذریعے ہوتا ہے۔</span></p>
     </div>
   </div>
 </section>
@@ -338,9 +347,10 @@ footer p{margin:0 0 8px}
     <p><span class="en">Principals of participating schools have contact details for our representatives in Peshawar if you'd like to check the prize is genuine.</span><span class="ur">اگر آپ تصدیق کرنا چاہیں کہ یہ مقابلہ واقعی سچا ہے تو شریک اسکولوں کے پرنسپل صاحبان کے پاس پشاور میں ہمارے نمائندوں کے رابطے موجود ہیں۔</span></p>
   </div>
 </section>
+<a id="up" href="#top" aria-label="Back to top">↑</a>
 <footer>
   <div class="wrap">
-    <p><span class="en">Zara Nam is paid for privately by an ordinary family. There's no organisation behind it, no fee and nothing to buy.</span><span class="ur">ذرا نم کا سارا خرچ ایک عام خاندان اپنی جیب سے دیتا ہے۔ اس کے پیچھے کوئی ادارہ نہیں، نہ کوئی فیس ہے اور نہ کچھ خریدنا ہے۔</span></p>
+    <p><span class="en">Zara Nam is paid for privately by an ordinary family. There's no organisation behind it, no fee and nothing to buy.</span><span class="ur">ذرا نم انعامی مقابلے کا سارا خرچ ایک عام خاندان اپنی جیب سے دیتا ہے۔ اس کے پیچھے کوئی ادارہ نہیں، نہ کوئی فیس ہے اور نہ کچھ خریدنا ہے۔</span></p>
     <p><span class="en">We will never ask you for money, bank details or your phone number. If someone does, it isn't us. Tell your principal.</span><span class="ur">ہم آپ سے کبھی پیسے، بینک کی تفصیل یا فون نمبر نہیں مانگیں گے۔ اگر کوئی مانگے تو وہ ہم نہیں ہیں۔ اپنے پرنسپل کو بتائیں۔</span></p>
   </div>
 </footer>
@@ -414,7 +424,7 @@ const marks=[
 document.getElementById('bars').innerHTML=marks.map(m=>`<div class="bar"><div class="top"><span>${m[1]}</span><span>${T(m[0],ud(m[0]))}</span></div><div class="track"><div class="fill" style="width:${m[0]/30*100}%"></div></div><p>${m[2]}</p></div>`).join('');
 
 const faqs=[
- [T('Does it cost anything?','کیا کوئی فیس ہے؟'),T('No. Entry is free, and no one from Zara Nam will ever ask you or your family for money.','نہیں۔ شرکت بالکل مفت ہے، اور ذرا نم کی طرف سے آپ یا آپ کے گھر والوں سے کبھی پیسے نہیں مانگے جائیں گے۔')],
+ [T('Does it cost anything?','کیا کوئی فیس ہے؟'),T('No. Entry is free, and no one from Zara Nam will ever ask you or your family for money.','نہیں۔ شرکت بالکل مفت ہے، اور ذرا نم انعامی مقابلے کی طرف سے آپ یا آپ کے گھر والوں سے کبھی پیسے نہیں مانگے جائیں گے۔')],
  [T('Do I have to write in English?','کیا انگریزی میں لکھنا ضروری ہے؟'),T('No. Urdu and English are marked the same way.','نہیں۔ اردو اور انگریزی کو ایک ہی طرح جانچا جائے گا۔')],
  [T('Can I use ChatGPT?','کیا چیٹ جی پی ٹی استعمال کر سکتے ہیں؟'),T('Yes, but essays in your own words score higher, and finalists explain their essay themselves on video.','جی ہاں، لیکن اپنے الفاظ میں لکھے مضمون کو زیادہ نمبر ملیں گے، اور منتخب طلبہ ویڈیو میں اپنا مضمون خود سمجھائیں گے۔')],
  [T('What happens if I\'m a finalist?','اگر میں آخری مرحلے میں پہنچوں تو کیا ہوگا؟'),T('Your school will tell you the date and time. One question appears on this website. You get 5 minutes to think, then record a video of up to 2 minutes and upload it within 20 minutes.','آپ کا اسکول آپ کو تاریخ اور وقت بتائے گا۔ اس ویب سائٹ پر ایک سوال آئے گا۔ آپ کے پاس سوچنے کے لیے ۵ منٹ ہوں گے، پھر زیادہ سے زیادہ ۲ منٹ کی ویڈیو ریکارڈ کر کے ۲۰ منٹ کے اندر اپ لوڈ کریں۔')],
@@ -429,6 +439,11 @@ const setLang=l=>{root.dataset.lang=l;root.lang=l;root.dir=l==='ur'?'rtl':'ltr';
 btn.addEventListener('click',()=>setLang(root.dataset.lang==='ur'?'en':'ur'));
 let saved=null;try{saved=localStorage.getItem('zn-lang')}catch(e){}
 if(saved)setLang(saved);
+const nav=document.getElementById('nav'),menu=document.getElementById('menu');
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.textContent=o?'✕':'☰'});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+const up=document.getElementById('up');
+addEventListener('scroll',()=>up.classList.toggle('show',scrollY>600),{passive:true});
 }
 </script>
 </body>
