@@ -402,6 +402,15 @@ details p{margin:0 0 12px;color:var(--mute)}
 #contact p{color:#e3e6f2;max-width:42em}
 footer{background:#0a0f24;color:#aab1cc;padding:28px 0;font-size:15px}
 footer p{margin:0 0 8px}
+.closed.reg{background:var(--night);border:2px solid var(--gold);border-radius:14px;padding:24px 26px}
+.closed.reg p{color:#e9f6f5}.closed.reg p.free{color:var(--gold2)}
+.closed.reg .btn.main{font-size:18px;min-height:56px;padding:0 32px;border-radius:30px}
+.ask{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:0;overflow:hidden}
+.ask summary{background:var(--gold);color:#121a3a;font-weight:700;font-size:1.15em;padding:12px 20px;display:flex;align-items:center;gap:12px;list-style:none;margin:0}
+.ask summary::-webkit-details-marker{display:none}.ask summary::before{content:none!important}
+.ask summary::after{content:"+";margin-inline-start:auto;flex:none;width:30px;height:30px;border-radius:50%;background:#121a3a;color:#ecd394;font:700 20px/30px Inter,sans-serif;text-align:center}
+.ask[open] summary::after{content:"\2212"}
+.ask>div{padding:6px 22px 16px}
 </style>
 <section id="contact">
   <div class="wrap">
