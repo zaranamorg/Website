@@ -439,7 +439,7 @@ const never=[
  T('phone you, or ask for your phone number or WhatsApp','آپ کو فون نہیں کرے گا، نہ آپ کا فون یا واٹس ایپ نمبر مانگے گا'),
  T('ask for your ID card, B-form, address, or photos of documents','آپ کا شناختی کارڈ، ب فارم، پتہ یا دستاویزات کی تصویریں نہیں مانگے گا'),
  T('ask to meet you in person','آپ سے ذاتی طور پر ملنے کو نہیں کہے گا'),
- T('share anything you give us on the entry form with anyone','انٹری فارم پر دی گئی آپ کی کوئی بھی معلومات کسی کے ساتھ شیئر نہیں کرے گا')];
+ T('share your personal details from the entry form with anyone, unless you and your parent or guardian give permission','آپ اور آپ کے والدین یا سرپرست کی اجازت کے بغیر انٹری فارم پر دی گئی آپ کی ذاتی معلومات کسی کے ساتھ شیئر نہیں کرے گا')];
 document.getElementById('never').innerHTML=never.map(x=>`<li>${x}</li>`).join('');
 
 const prizes=[
@@ -485,6 +485,8 @@ const rules=[
  T('Length: Classes 11–12, 1,000 to 1,500 words. Classes 9–10, 800 to 1,100 words.','لمبائی: جماعت گیارہویں اور بارہویں کے لیے ۱۰۰۰ سے ۱۵۰۰ الفاظ، جماعت نہم اور دہم کے لیے ۸۰۰ سے ۱۱۰۰ الفاظ۔'),
  T('Upload your essay on the entry form as a Word file, a PDF, or clear photos of each handwritten page.','مضمون انٹری فارم پر ورڈ فائل، پی ڈی ایف، یا ہاتھ سے لکھے ہر صفحے کی صاف تصویر کی صورت میں اپ لوڈ کریں۔'),
  T('A parent or guardian must agree to you entering.','شرکت کے لیے والدین یا سرپرست کی اجازت ضروری ہے۔'),
+ T('Winning essays will be published on this website with the name of your school or college only. By entering, you and your parent or guardian agree to this. Your name and photo will appear only if you and your parent or guardian give permission.','جیتنے والے مضامین اس ویب سائٹ پر صرف آپ کے اسکول یا کالج کے نام کے ساتھ شائع کیے جائیں گے۔ مقابلے میں حصہ لینے کا مطلب ہے کہ آپ اور آپ کے والدین یا سرپرست اس پر رضامند ہیں۔ آپ کا نام اور تصویر صرف اسی صورت میں دی جائے گی جب آپ اور آپ کے والدین یا سرپرست اجازت دیں۔'),
+ T('Results are also sent to the email address you give when you register or submit. It can be yours or a parent\'s.','نتیجہ اس ای میل ایڈریس پر بھی بھیجا جائے گا جو آپ رجسٹریشن یا مضمون جمع کراتے وقت دیں گے۔ یہ آپ کا اپنا بھی ہو سکتا ہے اور والدین کا بھی۔'),
  T('Entries close Sunday 28 March 2027 at 11:59 pm Pakistan time.','آخری تاریخ: اتوار ۲۸ مارچ ۲۰۲۷، رات ۱۱:۵۹ بجے (پاکستانی وقت)۔'),
  T('Prizes are awarded only to entries that reach the standard. If no entry in a category does, the judges may hold back that prize.','انعامات صرف انہی مضامین کو دیے جائیں گے جو مقررہ معیار پر پورے اتریں۔ اگر کسی زمرے میں کوئی مضمون اس معیار تک نہ پہنچے تو منصفین وہ انعام روک سکتے ہیں۔'),
  T('Entries that show real effort but don\'t win a prize receive a Certificate of Merit, sent through their school.','جو مضامین انعام نہ جیتیں لیکن ان میں حقیقی محنت نظر آئے، انہیں اسکول کے ذریعے میرٹ سرٹیفکیٹ دیا جائے گا۔')];
@@ -506,7 +508,7 @@ const faqs=[
  [T('Do girls have to show their face in the video?','کیا طالبات کو ویڈیو میں چہرہ دکھانا ہوگا؟'),T('No. Girls are welcome to cover their face. Only the answer is judged.','نہیں۔ طالبات اپنا چہرہ ڈھانپ سکتی ہیں۔ صرف جواب جانچا جائے گا۔')],
  [T('How will winners get the money?','انعام کی رقم کیسے ملے گی؟'),T('The winner\'s family gives their bank or mobile wallet details to their principal, never to anyone else. The money goes straight to the family, and the certificate is presented at school.','جیتنے والے کے گھر والے اپنے بینک یا موبائل والٹ کی تفصیل صرف اپنے پرنسپل کو دیں گے، کسی اور کو نہیں۔ رقم براہِ راست گھر والوں کو پہنچے گی، اور سرٹیفکیٹ اسکول میں دیا جائے گا۔')],
  [T('What if I don\'t win?','اگر میں انعام نہ جیتوں تو؟'),T('If your essay shows real effort, you\'ll still receive a Certificate of Merit through your school. Keep thinking, and try again next year.','اگر آپ کے مضمون میں حقیقی محنت نظر آئی تو آپ کو اسکول کے ذریعے میرٹ سرٹیفکیٹ پھر بھی ملے گا۔ سوچتے رہیں، اور اگلے سال پھر حصہ لیں۔')],
- [T('Will you share my details?','کیا آپ میری معلومات کسی کو دیں گے؟'),T('No. What you give us on our forms is used only for the competition and is never shared with anyone.','نہیں۔ فارم پر دی گئی معلومات صرف مقابلے کے لیے استعمال ہوں گی اور کسی کو نہیں دی جائیں گی۔')],
+ [T('Will you share my details?','کیا آپ میری معلومات کسی کو دیں گے؟'),T('No. Your details are used only for the competition. If your essay wins, it is published with your school or college name. Your name and photo appear only if you and your parent or guardian give permission.','نہیں۔ آپ کی معلومات صرف مقابلے کے لیے استعمال ہوں گی۔ اگر آپ کا مضمون جیتا تو وہ آپ کے اسکول یا کالج کے نام کے ساتھ شائع ہوگا۔ آپ کا نام اور تصویر صرف آپ اور آپ کے والدین یا سرپرست کی اجازت سے دی جائے گی۔')],
  [T('Is this genuine?','کیا یہ مقابلہ واقعی سچا ہے؟'),T('Yes. Your principal can email us and check for themselves. We’ll send them full details and the phone number of our representative in Peshawar.','جی ہاں۔ آپ کے پرنسپل ہمیں ای میل کر کے خود تصدیق کر سکتے ہیں۔ ہم انہیں مکمل تفصیل اور پشاور میں اپنے نمائندے کا فون نمبر بھیج دیں گے۔')]];
 document.getElementById('faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
