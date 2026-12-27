@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zara Nam Student Creative Writing Competition</title>
 <meta name="description" content="A free essay competition for students in Classes 9 to 12 at government schools and colleges in Khyber Pakhtunkhwa.">
+<link rel="canonical" href="https://zaranam.org/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://zaranam.org/">
+<meta property="og:title" content="’ذرا نم‘ طلبہ تخلیقی تحریر مقابلہ | Zara Nam">
+<meta property="og:description" content="خیبر پختونخوا کے سرکاری اسکولوں اور کالجوں میں جماعت نہم سے بارہویں تک کے طلبہ و طالبات کے لیے مفت مقابلہ۔ آخری تاریخ 18 اپریل 2027۔">
+<meta property="og:image" content="https://zaranam.org/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
@@ -43,7 +48,7 @@ a{color:inherit}
 .more{margin:20px 0 14px;padding:12px 16px;border-radius:10px;background:#fff3d6;color:#4a3300!important;font-weight:700}
 .gd.read>summary::before{content:'✓';display:inline-block;margin-inline-end:9px;width:25px;height:25px;line-height:25px;text-align:center;border-radius:50%;background:#1c746d;color:#fff;font:700 15px/25px Inter,Arial,sans-serif;flex:none;transform:none}
 .gd>summary::after{content:'+';margin-inline-start:auto;flex:none;width:26px;height:26px;text-align:center;border-radius:50%;background:var(--gold);color:#121a3a;font:700 18px/26px Inter,Arial,sans-serif}.gd[open]>summary::after{content:'\2212'}
-.gd.read{border-inline-start-color:#1c746d}.fin{display:block;height:1px}.tick small b{display:block;margin-top:4px}
+.gd.read{border-inline-start-color:#1c746d}.half{display:none;margin-inline-start:auto;flex:none;padding:2px 10px;border-radius:99px;background:#f3e3bd;color:#5a4210;font-size:.72em;font-weight:600;white-space:nowrap}.gd.unfin:not(.read):not([open]) .half{display:block}.gd.unfin:not(.read):not([open])>summary::after{margin-inline-start:8px}.fin{display:block;height:1px}.tick small b{display:block;margin-top:4px}
 .whyv{margin:8px 0 16px;padding:14px 18px;border-inline-start:4px solid #1c746d;border-radius:8px;background:var(--bg)}.gd>summary::after{margin-inline-start:auto}.gd>summary>span{padding-inline-end:10px}
 .video .gd{margin-top:12px;background:var(--bg)}.video .gd p{margin:0 0 10px}
 .fresh h4{margin:26px 0 6px;font-size:19px;color:var(--tile)}
@@ -611,7 +616,7 @@ const paint=()=>{boxes.forEach(b=>{const n=+b.dataset.part,ok=done.includes(n)||
  const all=[1,2,3].every(n=>done.includes(n));btn2.dataset.ok=all?1:'';btn2.href='https://tally.so/r/o9B4LP'+(all?'?read=yes':'');const miss=[1,2,3].filter(n=>!done.includes(n)),to={1:'#read',2:'#guide',3:'#rules'};prog.innerHTML=all?(Date.now()<Date.parse('2027-02-01T00:00:00+05:00')?'<span class="en">✓ You’ve finished all three parts. Well done. The form isn’t open yet. Come back on 1 February to send your essay.</span><span class="ur">✓ آپ نے تینوں حصے مکمل کر لیے ہیں۔ شاباش۔ فارم ابھی نہیں کھلا۔ یکم فروری کو یہاں واپس آ کر اپنا مضمون جمع کرائیں۔</span>':'<span class="en">✓ You’ve finished all three parts. You can send your essay now.</span><span class="ur">✓ آپ نے تینوں حصے مکمل کر لیے ہیں۔ اب آپ اپنا مضمون جمع کرا سکتے ہیں۔</span>'):`<span class="en">You’ve finished ${3-miss.length} of 3 parts of “Read this first”. Still to do: ${miss.length>1?'parts':'part'} ${miss.join(', ')}. <a href="${to[miss[0]]}">Tap here</a></span><span class="ur">”پہلے یہ پڑھیں“ کے مکمل حصے: 3 میں سے ${3-miss.length}۔ باقی: حصہ ${miss.join('، ')}۔ <a href="${to[miss[0]]}">یہاں ٹیپ کریں</a></span>`;prog.classList.toggle('ok',!!all);help.hidden=!!all};
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)seen.add(e.target)});paint()},{threshold:.01});
 document.querySelectorAll('#rules li').forEach(x=>io.observe(x));
-const fo=new IntersectionObserver(es=>{let ch=0;es.forEach(e=>{const d=e.target.parentNode;if(e.isIntersecting&&d.open&&!seen.has(d)){seen.add(d);d.classList.add('read');opened.push(+d.dataset.k);ch=1}});if(ch){try{localStorage.setItem('zn-open',JSON.stringify(opened))}catch(e){}paint()}});gds.forEach(d=>fo.observe(d.lastChild));
+const fo=new IntersectionObserver(es=>{let ch=0;es.forEach(e=>{const d=e.target.parentNode;if(e.isIntersecting&&d.open&&!seen.has(d)){seen.add(d);d.classList.add('read');opened.push(+d.dataset.k);ch=1}});if(ch){try{localStorage.setItem('zn-open',JSON.stringify(opened))}catch(e){}paint()}},{rootMargin:'99999px 0px 0px 0px'});gds.forEach(d=>{fo.observe(d.lastChild);const h=document.createElement('small');h.className='half';h.innerHTML='<span class="en">Read to the end</span><span class="ur">آخر تک پڑھیں</span>';d.querySelector('summary').append(h);d.addEventListener('toggle',()=>d.classList.toggle('unfin',!d.open&&!seen.has(d)))});
 boxes.forEach(b=>b.addEventListener('change',()=>{const n=+b.dataset.part;done=done.filter(x=>x!==n);if(b.checked)done.push(n);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}paint()}));
 btn2.addEventListener('click',e=>{if(btn2.dataset.ok&&Date.now()>=Date.parse('2027-02-01T00:00:00+05:00'))return;e.preventDefault();prog.classList.remove('shake');void prog.offsetWidth;prog.classList.add('shake')});
 btn.addEventListener('click',()=>setTimeout(paint));paint();
