@@ -141,6 +141,15 @@ header .wrap{position:relative}
 .verse .rule::after{content:"";display:block;width:12px;height:12px;margin:1px auto;background:var(--gold);transform:rotate(45deg)}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{order:-1}.verse{order:-2}.art svg{max-width:220px}.frame{padding:26px 20px}}
 </style>
+<style>
+.hero,.prizes,.about{position:relative;isolation:isolate}
+.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:hidden}
+.hero .art::before{display:none}
+.verse::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:min(1500px,100%);height:300px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(127,216,210,.13),rgba(212,174,92,.07) 45%,transparent)}
+.sky .tw{animation:tw 5s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.sky .tw{animation:none}}
+</style>
 <section class="hero" id="top">
   <div class="wrap">
     <div class="verse"><span class="ar" lang="ar">لَيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ</span><small><span class="en">A person gets only what they strive for. (Surah an-Najm, 53:39)</span><span class="ur">انسان کے لیے وہی ہے جس کی اس نے کوشش کی۔ (سورۃ النجم، 53:39)</span></small><span class="rule"></span></div>
@@ -627,6 +636,60 @@ const up=document.getElementById('up');
 addEventListener('scroll',()=>up.classList.toggle('show',scrollY>600),{passive:true});
 }
 </script>
+<script>
+/* stars in the dark sections: they never sit on writing or inside a box */
+(()=>{
+const secs=[...document.querySelectorAll('.hero,.prizes,.about')];
+const SKY={dipper:[[[11.062,61.75,3.2],[11.031,56.38,3],[11.897,53.69,3],[12.257,57.03,2.6],[12.9,55.96,3.1],[13.399,54.93,3.1],[13.792,49.31,3.2]],[[6,5,4,3,2,1,0,3]],55]};
+const WHERE=[[['dipper',[.1,.45],[230,200,170,150,130,115,100,88,70]]],[],[]];
+const C=['#ffffff','#ffffff','#ffffff','#cdeeee','#ecd394'];
+const draw=(sec,k)=>{
+  const b=sec.getBoundingClientRect(),W=Math.round(b.width),H=Math.round(b.height);if(!W||!H)return;
+  const no=[],add=(r,p)=>{if(r.width&&r.height)no.push([r.left-b.left-p,r.top-b.top-p,r.right-b.left+p,r.bottom-b.top+p])};
+  sec.querySelectorAll('.frame,.pcard,.special,.g,.btn,.rule,p,h2,.verse small').forEach(e=>add(e.getBoundingClientRect(),14));
+  sec.querySelectorAll('.art svg').forEach(e=>{const r=e.getBoundingClientRect(),z=(a,b,c,d)=>add({left:r.left+r.width*a,right:r.left+r.width*b,top:r.top+r.height*c,bottom:r.top+r.height*d,width:1,height:1},0);z(.4,.6,.04,.3);z(.27,.73,.3,.62);z(.14,.86,.62,1)});
+  const w=document.createTreeWalker(sec,4),g=document.createRange();
+  while(w.nextNode()){const n=w.currentNode;if(!n.data.trim()||n.parentElement.closest('.sky,style'))continue;g.selectNodeContents(n);for(const r of g.getClientRects())add(r,12)}
+  const free=(x,y,m)=>!no.some(r=>x>r[0]-m&&x<r[2]+m&&y>r[1]-m&&y<r[3]+m);
+  /* the Big Dipper, from the true positions of its seven stars (right ascension, declination, size) */
+  const quiet=[];let o='';const ar=sec.querySelector('.art svg'),A=ar&&ar.getBoundingClientRect(),far=(x,y)=>!A||x<A.left-b.left-40||x>A.right-b.left+20||y<A.top-b.top-30||y>A.bottom-b.top+30;
+  for(const [name,side,sizes] of WHERE[k]){
+    const [st,ln,turn]=SKY[name],ca=Math.cos(turn*Math.PI/180),sa=Math.sin(turn*Math.PI/180),mr=st.reduce((n,p)=>n+p[0],0)/st.length,md=st.reduce((n,p)=>n+p[1],0)/st.length;
+    const base=st.map(p=>[-(p[0]-mr)*15*Math.cos(md*Math.PI/180),-(p[1]-md)]).map(p=>[p[0]*ca-p[1]*sa,p[0]*sa+p[1]*ca]);
+    const x0=Math.min(...base.map(p=>p[0])),x1=Math.max(...base.map(p=>p[0])),y0=Math.min(...base.map(p=>p[1])),y1=Math.max(...base.map(p=>p[1]));
+    let hit=null;
+    for(const h of sizes){const z=h/Math.max(y1-y0,(x1-x0)*.8),w=(x1-x0)*z,hh=(y1-y0)*z;let best=1e9;
+      for(let cy=hh/2+30;cy<=H-hh/2-30;cy+=16)for(let cx=w/2+18;cx<=W-w/2-18;cx+=16){
+        const d=Math.hypot((cx-W*side[0])*1,(cy-H*side[1])*1.2);if(d>=best)continue;
+        const m=h>150?26:12,B=[cx-w/2-m,cy-hh/2-m,cx+w/2+m,cy+hh/2+m];
+        if(no.some(r=>B[0]<r[2]&&B[2]>r[0]&&B[1]<r[3]&&B[3]>r[1])||quiet.some(r=>B[0]<r[2]&&B[2]>r[0]&&B[1]<r[3]&&B[3]>r[1]))continue;
+        best=d;hit=[cx,cy,z,B]}
+      if(hit)break}
+    if(!hit)continue;quiet.push(hit[3]);
+    const P=base.map(p=>[hit[0]+(p[0]-(x0+x1)/2)*hit[2],hit[1]+(p[1]-(y0+y1)/2)*hit[2]]),u=Math.min(1,Math.max(.62,hit[2]*(x1-x0)/290));
+    o+=ln.map(l=>`<path d="M${l.map(i=>P[i].map(n=>n.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="#cfd8f2" stroke-opacity=".2" stroke-width="1"/>`).join('');
+    o+=P.map((p,i)=>{const r=st[i][2]*u*.62,L=r*2.7,n=r*.5,X=p[0].toFixed(1),Y=p[1].toFixed(1);return `<g transform="translate(${X} ${Y})" opacity=".55"><circle r="${(r*3.4).toFixed(1)}" fill="url(#gl${k})"/><path d="M0 ${-L}L${n} ${-n}L${L} 0L${n} ${n}L0 ${L}L${-n} ${n}L${-L} 0L${-n} ${-n}Z" fill="#fff" transform="rotate(12)"/><circle r="${(r*.85).toFixed(2)}" fill="#fff"/></g>`}).join('');
+  }
+  let q=7919*(k+1);const R=()=>(q=(q*16807)%2147483647)/2147483647;
+  const N=Math.min(900,Math.round(W*H/3600));const calm=(x,y,m)=>!quiet.some(r=>x>r[0]-m&&x<r[2]+m&&y>r[1]-m&&y<r[3]+m);
+  for(let i=0;i<N;i++){
+    const x=R()*W,y=R()*H,t=R(),c=C[Math.floor(R()*5)],a=R(),v=R();
+    if(t<.8){if(free(x,y,0))o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.45+a*.6).toFixed(2)}" fill="${c}" opacity="${(.3+v*.5).toFixed(2)}"/>`}
+    else if(t<.955){if(free(x,y,4)&&calm(x,y,0))o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.1+a*.6).toFixed(2)}" fill="${c}" opacity="${(.6+v*.35).toFixed(2)}"/>`}
+    else if(free(x,y,14)&&far(x,y)&&calm(x,y,Math.min(110,W*.07)))o+=`<g opacity=".75"><g${v<.6?` class="tw" style="animation-delay:-${(a*5).toFixed(1)}s"`:''}><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(8+a*6).toFixed(1)}" fill="url(#gl${k})"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.7+a*.7).toFixed(2)}" fill="${c}"/></g></g>`;
+  }
+  let v=sec.querySelector(':scope>.sky');
+  if(!v){v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('class','sky');v.setAttribute('aria-hidden','true');sec.prepend(v)}
+  v.innerHTML=`<defs><radialGradient id="gl${k}"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`+o;
+};
+let t;const all=()=>{clearTimeout(t);t=setTimeout(()=>secs.forEach(draw),160)};
+if('ResizeObserver' in window){const ro=new ResizeObserver(all);secs.forEach(x=>ro.observe(x))}else addEventListener('resize',all);
+new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
+all();
+})();
+</script>
+
 <script data-goatcounter="https://zaranam.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
