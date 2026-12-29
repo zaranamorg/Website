@@ -36,7 +36,9 @@ a{color:inherit}
 .orn{display:block;width:120px;height:14px;margin:0 0 18px;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent) center/100% 1px no-repeat}
 .orn::after{content:"";display:block;width:12px;height:12px;margin:1px auto;background:var(--gold);transform:rotate(45deg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.closed.reg{margin-bottom:22px}</style>
+.closed.reg{margin-bottom:22px}
+.btns .regtop{flex:1 1 100%;justify-content:center;min-height:56px;font-size:18px;border-radius:30px}#nav a.regtop{color:var(--gold2);opacity:1;font-weight:700}
+@media(min-width:1241px){[data-lang=en] #nav{gap:12px}[data-lang=en] #nav a{font-size:14.5px}[data-lang=en] #nav a.tk{margin-inline-start:4px}}@media(min-width:861px) and (max-width:979px){[data-lang=ur] #nav{gap:7px}[data-lang=ur] #nav a{font-size:13px}}</style>
 <style>
 #nav a.first{background:var(--gold);color:#121a3a;border-radius:20px;padding:6px 14px;font-weight:700}
 .part{display:inline-block;margin:0 0 8px;padding:4px 16px;border-radius:20px;background:var(--gold);color:#121a3a;font-weight:700;font-size:15px}
@@ -103,6 +105,7 @@ header .wrap{position:relative}
     </a>
     <nav id="nav" aria-label="Sections">
       <a class="first" href="#read"><span class="en">Read this first</span><span class="ur">پہلے یہ پڑھیں</span></a>
+      <a class="regtop" href="https://tally.so/r/RWLVgj" target="_blank" rel="noopener"><span class="en">Register</span><span class="ur">رجسٹریشن</span></a>
       <a href="#enter"><span class="en">How to enter</span><span class="ur">کیسے حصہ لیں</span></a>
       <a href="#topics"><span class="en">Topics</span><span class="ur">موضوعات</span></a>
       <a href="#prizes"><span class="en">Prizes</span><span class="ur">انعامات</span></a>
@@ -158,6 +161,7 @@ header .wrap{position:relative}
       <h1><span class="en">Got an idea? Write it down. Win a cash prize.</span><span class="ur">آپ کے پاس کوئی خیال ہے؟ اسے لکھیں، اور نقد انعام جیتیں۔</span></h1>
       <p><span class="en">A free essay competition for students in Classes 9 to 12 at government schools and colleges in Khyber Pakhtunkhwa. Write about a real problem around you, a business idea, a skill for the future, or a lesson from the life of the Prophet <span class="saw">ﷺ</span>.</span><span class="ur">خیبر پختونخوا کے سرکاری اسکولوں اور کالجوں کے جماعت نہم سے بارہویں تک کے طلبہ و طالبات کے لیے مفت مضمون نویسی مقابلہ۔ اپنے اردگرد کے کسی حقیقی مسئلے، کسی کاروباری خیال، مستقبل کے کسی ہنر، یا نبی کریم <span class="saw">ﷺ</span> کی سیرت کے کسی سبق پر لکھیں۔</span></p>
       <div class="btns">
+        <a class="btn main regtop" href="https://tally.so/r/RWLVgj" target="_blank" rel="noopener"><span class="en">Register your interest</span><span class="ur">اپنی دلچسپی درج کریں</span></a>
         <a class="btn main" href="#read"><span class="en">Read this first</span><span class="ur">پہلے یہ پڑھیں</span></a>
         <a class="btn ghost" href="#enter"><span class="en">How to enter</span><span class="ur">کیسے حصہ لیں</span></a>
       </div>
@@ -618,7 +622,7 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classLi
 // "Read this first": each box can be ticked only after the whole part has been on the screen
 {const KEY='zn-read',L=()=>root.dataset.lang==='ur'?'ur':'en';let done=[];try{done=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
 const over=Date.now()>=Date.parse('2027-04-19T00:00:00+05:00'); // entries have closed (Pakistan time)
-if(Date.now()>=Date.parse('2027-04-16T00:00:00+05:00'))document.querySelector('.closed.reg').hidden=true; // last days: send the essay straight away
+if(Date.now()>=Date.parse('2027-04-16T00:00:00+05:00'))document.querySelectorAll('.closed.reg,.regtop').forEach(x=>x.style.display='none'); // last days: send the essay straight away
 const boxes=[...document.querySelectorAll('.tick input')],btn2=document.getElementById('enterbtn'),seen=new WeakSet();
 const gds=[...document.querySelectorAll('#read .gd,#guide .gd')];let opened=[];try{opened=JSON.parse(localStorage.getItem('zn-open'))||[]}catch(e){}
 gds.forEach((d,i)=>{d.dataset.k=i;if(opened.includes(i)){seen.add(d);d.classList.add('read')}const f=document.createElement('i');f.className='fin';d.append(f)});
